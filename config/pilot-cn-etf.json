@@ -1,0 +1,18 @@
+{
+  "pools": {"xhs_0800_0859": 0.5, "xhs_2000_2059": 0.5},
+  "windows": {"xhs_0800_0859": ["08:00", "09:00"], "xhs_2000_2059": ["20:00", "21:00"]},
+  "assets": {
+    "510050.SH": "CN_EQUITY_ETF_CNY",
+    "510300.SH": "CN_EQUITY_ETF_CNY",
+    "510500.SH": "CN_EQUITY_ETF_CNY",
+    "512100.SH": "CN_EQUITY_ETF_CNY",
+    "159915.SZ": "CN_EQUITY_ETF_CNY"
+  },
+  "min_authors": 5,
+  "slope_days": 3,
+  "baseline_days": 28,
+  "min_baseline": 14,
+  "z_threshold": 3.0,
+  "min_jump": 0.15,
+  "noise_floor": 0.025
+}

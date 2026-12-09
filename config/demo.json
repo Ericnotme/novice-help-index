@@ -1,0 +1,18 @@
+{
+  "pools": {"demo_chrono_a": 0.5, "demo_chrono_b": 0.5},
+  "assets": {
+    "DEMO_A": "domestic_demo",
+    "DEMO_B": "domestic_demo",
+    "DEMO_C": "domestic_demo",
+    "DEMO_D": "domestic_demo",
+    "DEMO_E": "domestic_demo",
+    "DEMO_F": "domestic_demo"
+  },
+  "min_authors": 5,
+  "slope_days": 3,
+  "baseline_days": 28,
+  "min_baseline": 14,
+  "z_threshold": 3.0,
+  "min_jump": 0.15,
+  "noise_floor": 0.025
+}

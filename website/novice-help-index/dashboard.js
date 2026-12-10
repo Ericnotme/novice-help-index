@@ -11,9 +11,9 @@
   });
   let currentTime = Date.parse(sourceTime.dateTime);
   let currentFetch = Date.parse(fetchTime.dateTime);
-  const shanghaiToday = new Intl.DateTimeFormat('sv-SE', {
+  const shanghaiDate = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date());
+  });
 
   const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     new Date(value + 'T12:00:00Z').toJSON()?.slice(0, 10) === value;
@@ -55,7 +55,7 @@
   }
   function update(payload) {
     const snap = payload?.latest ?? payload;
-    if (!validDate(snap?.date) || snap.date > shanghaiToday ||
+    if (!validDate(snap?.date) || snap.date > shanghaiDate.format(Date.now()) ||
         !sectors.every(k => validSector(snap.sectors?.[k]))) return;
     const reported = instant(snap.timestamp);
     if (!Number.isFinite(reported) || reported > Date.now() || reported < currentTime) return;
@@ -64,13 +64,7 @@
         snap.date !== sourceDay.toISOString().slice(0, 10)) return;
     const seen = instant(snap.fetched_at);
     const collected = seen >= reported && seen <= Date.now() ? seen : NaN;
-    if (reported === currentTime) {
-      if (Number.isFinite(collected) && (!Number.isFinite(currentFetch) || collected > currentFetch)) {
-        currentFetch = collected;
-        showTime(fetchTime, collected);
-      }
-      return;
-    }
+    if (reported === currentTime && (!Number.isFinite(collected) || collected <= currentFetch)) return;
     currentTime = reported;
     currentFetch = collected;
     showTime(sourceTime, reported);
@@ -112,10 +106,20 @@
     asOf.textContent = snap.date;
   }
   function refresh(url, mode) {
-    fetch(url, {cache:'no-cache', mode, credentials:'omit', redirect:'error'})
+    return fetch(url, {cache:'no-cache', mode, credentials:'omit', redirect:'error'})
       .then(response => response.ok ? response.json() : null)
       .then(update).catch(() => { /* Keep the newest verified source time. */ });
   }
   refresh('./snapshot.json', 'same-origin');
+  if (location.hostname === 'weijia-lab.com' || location.hostname === 'www.weijia-lab.com') {
+    const checkLive = () => refresh('./updates/snapshot.json', 'same-origin');
+    checkLive();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkLive();
+    });
+    setInterval(() => {
+      if (!document.hidden) checkLive();
+    }, 5 * 60 * 1000);
+  }
   refresh('https://raw.githubusercontent.com/Ericnotme/novice-help-index/main/website/novice-help-index/snapshot.json', 'cors');
 })();

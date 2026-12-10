@@ -1,0 +1,61 @@
+name: Refresh public dashboard snapshot
+
+on:
+  schedule:
+    # 01:37 Asia/Shanghai the following calendar day.
+    - cron: '37 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novice-help-public-dashboard-snapshot-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - name: Refresh public aggregates
+        run: python website/refresh_snapshot.py website/novice-help-index/snapshot.json
+
+      - name: Publish snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot=website/novice-help-index/snapshot.json
+          git add -- "$snapshot"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public dashboard snapshot" -- "$snapshot"
+
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+            if git merge-base --is-ancestor HEAD origin/main; then
+              exit 0
+            fi
+            if ! git diff --quiet HEAD^...origin/main -- "$snapshot"; then
+              echo "A concurrent commit changed the snapshot. Rerun to refresh from latest main." >&2
+              exit 1
+            fi
+            git rebase origin/main
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "Could not push the snapshot after three attempts." >&2
+          exit 1

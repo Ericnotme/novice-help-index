@@ -1,5 +1,9 @@
 # 宝妈宝爸指数 · 公开研究看板
 
+[官网看板](https://weijia-lab.com/research/novice-help-index/) · [博客：把「宝妈指数」拿去回测](https://weijia-lab.com/blog/novice-help-index-field-notes/)
+
+官网每 15 分钟核对一次第三方来源，显示原始读数时间和最近核对时间。仓库另存每日快照。
+
 本页汇集两项不同的观测。四个主题的分数来自 [soilniba/mom-index](https://github.com/soilniba/mom-index) 的公开聚合数据。实验室自己的[新手求助纯度研究](../docs/protocol-v2.md)要求固定采集窗口，2026-12-10 的正式记录中，到期预测数为 0。[正式数据状态](../reports/2026-12-10-source-blocked.json)
 
 | 第三方主题 | 2026-12-09 23:34 北京时间 | 新手帖 / 有效帖 |

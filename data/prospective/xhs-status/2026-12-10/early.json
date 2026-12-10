@@ -1,0 +1,39 @@
+{
+  "schema": "xhs_primary_status_v1",
+  "date_beijing": "2026-12-10",
+  "pool": "early",
+  "window_start": "2026-12-10T08:00:00+08:00",
+  "window_end": "2026-12-10T09:00:00+08:00",
+  "recorded_at": "2026-12-10T10:36:03.762647+08:00",
+  "data_kind": "primary_xhs_status_only",
+  "complete": false,
+  "failure_reason": "missed_before_protocol_launch",
+  "assets": {
+    "510050.SH": {
+      "eligible_authors": null,
+      "novice_authors": null,
+      "purity": null
+    },
+    "510300.SH": {
+      "eligible_authors": null,
+      "novice_authors": null,
+      "purity": null
+    },
+    "510500.SH": {
+      "eligible_authors": null,
+      "novice_authors": null,
+      "purity": null
+    },
+    "512100.SH": {
+      "eligible_authors": null,
+      "novice_authors": null,
+      "purity": null
+    },
+    "159915.SZ": {
+      "eligible_authors": null,
+      "novice_authors": null,
+      "purity": null
+    }
+  },
+  "main_h2_eligible": false
+}

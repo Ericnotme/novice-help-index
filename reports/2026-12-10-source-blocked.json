@@ -1,0 +1,155 @@
+{
+  "protocol": "novice-help-index-incremental-v2",
+  "status": "source_blocked",
+  "dataset_type": "real",
+  "as_of": "2026-12-10T10:22:35+08:00",
+  "controls": [
+    "return1",
+    "return5",
+    "return20",
+    "volatility20",
+    "turnover20",
+    "volume_ratio5_15",
+    "discussion_count",
+    "marketing_share",
+    "coverage_rate28",
+    "weekday",
+    "holiday_or_non_session",
+    "etf_net_flow",
+    "etf_premium",
+    "market_breadth",
+    "put_call",
+    "market_volatility",
+    "news_attention",
+    "search_attention",
+    "first_seen_share"
+  ],
+  "config": {
+    "horizon": 20,
+    "embargo_days": 20,
+    "min_train_days": 252,
+    "test_days": 63,
+    "min_score_history": 252,
+    "min_pool_authors": 30,
+    "min_train_rows": 100,
+    "min_train_class": 5,
+    "classifier_C": 1.0,
+    "residual_ridge": 1.0,
+    "prior_strength_floor": 2.0,
+    "prior_strength_ceiling": 100.0,
+    "residual_scale_floor": 0.01,
+    "alert_budget": 0.05,
+    "bootstrap_draws": 2000,
+    "block_days": 20,
+    "seed": 20261210,
+    "min_independent_events": 30,
+    "min_independent_alerts": 30
+  },
+  "market_names": [],
+  "missing_formal_cn_controls": [],
+  "row_audit": {
+    "source_blocked_rows": 0
+  },
+  "source_blockers": [
+    "missing_inputs:calendar,captures,controls,index,label_audit,prices"
+  ],
+  "trade_date_count": 0,
+  "folds": [],
+  "prediction_n": 0,
+  "matured_n": 0,
+  "unmatured_or_censored_n": 0,
+  "metrics": {
+    "p0": {
+      "n": 0,
+      "brier": null,
+      "log_loss": null,
+      "roc_auc": null,
+      "pr_auc": null,
+      "base_rate": null,
+      "calibration_bins": []
+    },
+    "p1": {
+      "n": 0,
+      "brier": null,
+      "log_loss": null,
+      "roc_auc": null,
+      "pr_auc": null,
+      "base_rate": null,
+      "calibration_bins": []
+    },
+    "p2": {
+      "n": 0,
+      "brier": null,
+      "log_loss": null,
+      "roc_auc": null,
+      "pr_auc": null,
+      "base_rate": null,
+      "calibration_bins": []
+    }
+  },
+  "primary_delta_brier_m0_minus_m2": null,
+  "paired_block_bootstrap": {
+    "lower_95": null,
+    "upper_95": null,
+    "block_days": 20,
+    "day_count": 0,
+    "reason": "fewer_than_two_blocks"
+  },
+  "block_sensitivity": [
+    {
+      "lower_95": null,
+      "upper_95": null,
+      "block_days": 40,
+      "day_count": 0,
+      "reason": "fewer_than_two_blocks"
+    },
+    {
+      "lower_95": null,
+      "upper_95": null,
+      "block_days": 60,
+      "day_count": 0,
+      "reason": "fewer_than_two_blocks"
+    }
+  ],
+  "train_threshold_alert_metrics": {
+    "p0": {
+      "alert_n": 0,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "recall": null,
+      "false_positives_per_252_asset_observations": null
+    },
+    "p2": {
+      "alert_n": 0,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "recall": null,
+      "false_positives_per_252_asset_observations": null
+    }
+  },
+  "independent_downside_episodes_conservative": 0,
+  "independent_alert_episodes_conservative": 0,
+  "gates": {
+    "real": true,
+    "formal_cn_controls": false,
+    "default_config": true,
+    "fixed_budget_precision_improvement": false,
+    "no_source_blockers": false,
+    "matured_predictions": false,
+    "independent_event_count_at_least_min": false,
+    "independent_alert_count_at_least_min": false,
+    "positive_delta_and_ci": false,
+    "two_positive_folds_descriptive": false
+  },
+  "limitations": [
+    "A manifest and hashes bind inputs, not the reliability of upstream source claims.",
+    "Synthetic results are software checks only.",
+    "No independent external replication, power preregistration, classification audit, or fee-after-opportunity-cost economic gate is established by this evaluation alone.",
+    "Even positive held-out Brier improvement is prediction, not causation or a trading signal."
+  ],
+  "input_panel_sha256": "6ec1d2763fba59662c50ca56e4755bbf7472d1c809354bbac5566311168cd84c",
+  "input_audit_sha256": "f46d6eb36b0162cb154883a5e1cc0997abe1dfea62eea74a41f5aa4af8fb53c4",
+  "predictions_sha256": "852216047dbc977c00b378d39fa188d3214658ee0f46bfa150f9a6082f2ff92a"
+}

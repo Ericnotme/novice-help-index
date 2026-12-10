@@ -131,7 +131,7 @@ def validate_key(row, pools, assets):
     return iso(row["date"]), row["pool"], row["asset"]
 
 
-def daily_levels(config, posts, coverage):
+def daily_levels(config, posts, coverage, *, classifier=classify, accepted_callback=None):
     pools, assets, settings = options(config)
     complete = {}
     for r in coverage:
@@ -176,7 +176,7 @@ def daily_levels(config, posts, coverage):
                 if copies.repeated(r["text"]):
                     n["duplicate"] += 1
                     continue
-                kind = classify(r["text"], asset)
+                kind = classifier(r["text"], asset)
                 if kind not in ELIGIBLE:
                     n[kind] += 1
                     continue
@@ -186,6 +186,8 @@ def daily_levels(config, posts, coverage):
                 seen_authors[pool].add(r["author_key"])
                 n[kind] += 1
                 n["eligible"] += 1
+                if accepted_callback is not None:
+                    accepted_callback(r, kind)
             enough = True
             total = Counter()
             level = 0.0
@@ -202,11 +204,11 @@ def daily_levels(config, posts, coverage):
         d += DAY
 
 
-def compute(config, posts, coverage):
+def compute(config, posts, coverage, *, classifier=classify, accepted_callback=None):
     _, _, cfg = options(config)
     lag = cfg["slope_days"]
     values, slopes, last_high = defaultdict(dict), defaultdict(dict), {}
-    for row in daily_levels(config, posts, coverage):
+    for row in daily_levels(config, posts, coverage, classifier=classifier, accepted_callback=accepted_callback):
         day = iso(row["date"])
         asset = row["asset"]
         purity = row["purity"]

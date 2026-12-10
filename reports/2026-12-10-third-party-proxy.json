@@ -1,0 +1,93 @@
+{
+  "status": "exploratory_proxy_only",
+  "input_sha256": {
+    "mom_public_aggregates.csv": "aebbfdf15031a9de2be4e601df7908799d399a6e691a2c82577f1069918339eb",
+    "proxy_prices.csv": "fca94cbdfd318e416243e6eaafb9be12763ac731016bf44eb23d30af2f44d119"
+  },
+  "provenance_warning": "Latest snapshot, mutable same-day history, published timestamp asserted by source (not immutable PIT archive), no licensed completeness or source-independent label.",
+  "horizon_sessions": 20,
+  "risk_event": "20-session minimum adjusted close/next adjusted open-1 <= -0.10",
+  "split_fixed_before_fit": "2026-10-19",
+  "features": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "vol20",
+    "rel_volume",
+    "market_ret20",
+    "market_vol20",
+    "log_valid_posts",
+    "avg_sentiment",
+    "mom_buy_index",
+    "mom_sell_index"
+  ],
+  "candidate": "M0 plus third-party composite score (not de-biased novice operations ratio).",
+  "exclusions": {
+    "before_credible_period": 124,
+    "duplicate_next_open": 164,
+    "no_future_open_or_price_history": 8,
+    "outcome_not_mature": 76
+  },
+  "accepted_dedup_before_maturity": 340,
+  "train": {
+    "n": 112,
+    "session_dates": 28,
+    "first": "2026-08-04",
+    "last": "2026-09-10",
+    "positives": 19,
+    "positive_dates": 14,
+    "by_sector": {
+      "cpo": 28,
+      "gold": 28,
+      "nasdaq": 28,
+      "semiconductor": 28
+    }
+  },
+  "purge": {
+    "n": 80,
+    "session_dates": 20,
+    "first": "2026-09-11",
+    "last": "2026-10-16",
+    "positives": 42,
+    "positive_dates": 20,
+    "by_sector": {
+      "cpo": 20,
+      "gold": 20,
+      "nasdaq": 20,
+      "semiconductor": 20
+    }
+  },
+  "test": {
+    "n": 72,
+    "session_dates": 18,
+    "first": "2026-10-19",
+    "last": "2026-11-11",
+    "positives": 44,
+    "positive_dates": 18,
+    "by_sector": {
+      "cpo": 18,
+      "gold": 18,
+      "nasdaq": 18,
+      "semiconductor": 18
+    }
+  },
+  "inference_status": "insufficient history/power; <252 baseline days and too few independent 20-session blocks, no valid CI or claims",
+  "models": {
+    "M0": {
+      "brier": 0.36051610840729786,
+      "log_loss": 0.9710072992051456,
+      "mean_prediction": 0.23292398601340292,
+      "roc_auc": 0.6891233766233765,
+      "average_precision": 0.7439277543489408
+    },
+    "M1": {
+      "brier": 0.36097538009304014,
+      "log_loss": 0.9738821229855331,
+      "mean_prediction": 0.23332996316073443,
+      "roc_auc": 0.6875,
+      "average_precision": 0.7329848612430957
+    }
+  },
+  "fit_status": "descriptive_only",
+  "descriptive_delta_brier": -0.0004592716857422796
+}

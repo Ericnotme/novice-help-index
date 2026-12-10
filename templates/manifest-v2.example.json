@@ -1,0 +1,13 @@
+{
+  "dataset_type": "real",
+  "as_of": null,
+  "classifier_version": "novice-help-v2-rules.1",
+  "files": {
+    "export": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "fixed_window": false, "evidence": null},
+    "captures": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "fixed_window": false, "evidence": null},
+    "controls": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "evidence": null},
+    "prices": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "point_in_time_adjustment": false, "evidence": null},
+    "calendar": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "full_market_sessions": false, "evidence": null},
+    "label_audit": {"sha256": null, "source": null, "authorized": false, "point_in_time": false, "evidence": null}
+  }
+}

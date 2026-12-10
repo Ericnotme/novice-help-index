@@ -1,0 +1,8 @@
+{
+  "dataset_type": "real",
+  "as_of": "2026-12-10T10:22:35+08:00",
+  "classifier_version": "novice-help-v2-rules.1",
+  "status": "blocked",
+  "files": {},
+  "notes": "Requested real CN ETF study, no admissible source files as of audit. The real label refers to study mode, not actual observations. No provider completeness or rights attestation has been obtained."
+}

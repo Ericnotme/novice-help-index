@@ -1,0 +1,19 @@
+{
+  "version": "novice-help-v3.0-20261213",
+  "horizons": [5,20,60,120,250],
+  "primary_horizon": 20,
+  "loss": 0.10,
+  "primary_test": "growth_minus_divergence_brier",
+  "rule": "3 consecutive entry sessions with strictly rising counts and ratios on both transitions; neither of the last two closes exceeds the maximum of the preceding 20 closes",
+  "model": {"C": 0.1, "ridge_alpha": 10.0, "seed": 20261213},
+  "formal": {"min_train_dates": 252, "refit_every": 63},
+  "proxy": {
+    "min_train_dates": 20, "refit_every": 5, "first_test": "2026-10-19",
+    "first_source_day": "2026-08-05", "last_source_day": "2026-12-12",
+    "last_session": "2026-12-11", "max_age_hours": 36, "min_valid": 30,
+    "assets": {"nasdaq":"513100.SH", "gold":"518880.SH", "cpo":"515880.SH", "semiconductor":"512480.SH"},
+    "market": "510300.SH", "variants":["newbie","titles"]
+  },
+  "inference": {"alpha":0.05,"min_blocks":10,"min_events":30,"draws":4000,"family_size":15},
+  "risk_overlay": {"reduce_by":0.25,"one_way_bps":[5,10,20]}
+}

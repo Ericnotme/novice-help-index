@@ -102,7 +102,7 @@ def build_snapshot(payload, fetched_at):
     }
 
 
-def fetch_snapshot():
+def fetch_snapshot(*, include_latest=False):
     request = urllib.request.Request(
         SOURCE, headers={"Accept": "application/json", "User-Agent": "novice-help-index/1.0"}
     )
@@ -110,7 +110,9 @@ def fetch_snapshot():
         body = response.read(MAX_BYTES + 1)
     if len(body) > MAX_BYTES:
         raise ValueError("source exceeds the 2 MiB response limit")
-    return build_snapshot(json.loads(body), datetime.now(timezone.utc))
+    payload = json.loads(body)
+    snapshot = build_snapshot(payload, datetime.now(timezone.utc))
+    return (snapshot, payload["latest"]) if include_latest else snapshot
 
 
 def publish(snapshot, path):
@@ -146,13 +148,22 @@ def publish(snapshot, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, default=DEFAULT_PATH, nargs="?")
-    path = parser.parse_args().output
+    parser.add_argument("--seal-dir", type=Path)
+    args = parser.parse_args()
+    path = args.output
     try:
-        snapshot = fetch_snapshot()
+        snapshot, latest = fetch_snapshot(include_latest=True)
         publish(snapshot, path)
     except (ValueError, KeyError, TypeError, OverflowError, OSError, http.client.HTTPException) as exc:
         print(f"Refresh failed; retained previous snapshot: {exc}", file=sys.stderr)
         return 1
+    if args.seal_dir:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from shadow_v3 import seal
+        try:
+            print("New third-party content receipt:", seal(latest, snapshot, args.seal_dir))
+        except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+            print(f"::warning::Proxy seal unavailable ({type(exc).__name__}). No new receipt assumed.")
     print(f"Saved {path} for {snapshot['date']} (source timestamp {snapshot['timestamp']})")
     return 0
 

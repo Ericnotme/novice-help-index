@@ -26,7 +26,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def main(argv=None):
+def main(argv=None, *, prepare_only=False):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--inputs", required=True, type=Path, help="private source directory")
     p.add_argument("--out", required=True, type=Path, help="separate private or ignored output directory")
@@ -96,6 +96,8 @@ def main(argv=None):
          "--index",idx,"--captures",files["captures"],"--controls",files["controls"],
          "--prices",files["prices"],"--calendar",files["calendar"],
          "--label-audit",files["label_audit"],"--out",out/"prepared")
+    if prepare_only:  # v3 consumes the audited panel without running a second evaluation.
+        return 0
     call("evaluate_incremental.py","--panel",out/"prepared/panel.csv","--audit",
          out/"prepared/audit.json","--out-dir",out/"evaluation")
     call("v2_alerts.py","--predictions",out/"evaluation/predictions.csv","--evaluation",

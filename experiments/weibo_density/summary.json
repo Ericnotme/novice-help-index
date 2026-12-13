@@ -1,0 +1,55 @@
+{
+  "all_hours_post_code_counts": {
+    "159915": 33,
+    "510050": 303,
+    "510300": 668,
+    "510500": 42,
+    "512100": 67
+  },
+  "asset_windows_meeting_raw_density": 0,
+  "asset_windows_with_hits": 10,
+  "assumed_hours_china": [
+    8,
+    20
+  ],
+  "bytes": 120389926,
+  "calendar_days": 127,
+  "days_with_posts": 127,
+  "delta_brier": null,
+  "end": "2024-04-15",
+  "exploratory_all_topics": {
+    "all_hours": {
+      "candidate_novice_author_pools": 1189,
+      "days_meeting_density_only": 127,
+      "eligible_author_pools": 104016
+    },
+    "classifier": "novice-help-v2-rules.1",
+    "two_windows": {
+      "candidate_novice_author_pools": 224,
+      "days_meeting_density_only": 40,
+      "eligible_author_pools": 8498
+    }
+  },
+  "file": "main_data.csv",
+  "max_distinct_authors_before_filters": 2,
+  "min_authors": 30,
+  "planned_asset_windows": 1270,
+  "posts_in_windows": 12216,
+  "primary_eligible": false,
+  "purity": null,
+  "revision": "09299fc4ae434acbb1a666769c47f66b9aa5dbe1",
+  "scope": "retrospective_weibo_density_only",
+  "sha256": "b62f0b99f94d752dae6a079d1e6c01b33b90bc7a8bca5662815cf0520d7f0b7f",
+  "source": "https://huggingface.co/datasets/Matthewfung/weibo_stock_2024",
+  "start": "2023-12-11",
+  "unique_posts": 223938,
+  "window_post_code_counts": {
+    "159915": 0,
+    "510050": 1,
+    "510300": 8,
+    "510500": 1,
+    "512100": 1
+  },
+  "window_posts_with_any_code": 9,
+  "windows_with_any_posts": 254
+}

@@ -1,0 +1,64 @@
+{
+  "protocol": "v3",
+  "status": "source_blocked",
+  "stage": "development",
+  "missing_or_blocked": [
+    "export.csv",
+    "captures.csv",
+    "controls-v2.csv",
+    "prices-v2.csv",
+    "calendar-v2.csv",
+    "label-audit.json",
+    "manifest-v2.json"
+  ],
+  "matured_predictions": 0,
+  "primary_delta_brier": null,
+  "interval_95": null,
+  "independent_value_established": false,
+  "trading_enabled": false,
+  "power": {
+    "status": "insufficient_development_data",
+    "a_days": null,
+    "b_days": null,
+    "development": {
+      "effective_days": 0,
+      "asset_days": 0,
+      "nonoverlapping_events": 0,
+      "delta_brier": null
+    },
+    "design": {
+      "blocks": [
+        20,
+        40,
+        60
+      ],
+      "paths": 2000,
+      "draws": 2000,
+      "delta": 0.001,
+      "seed": 20261210,
+      "min_events": 30,
+      "min_dev_events": 5,
+      "min_dev_blocks": 10,
+      "event_gap": 20,
+      "start_days": 630,
+      "step_days": 63,
+      "max_days": 2520,
+      "max_size": 0.05,
+      "min_power": 0.8,
+      "lower_quantile": 0.025
+    },
+    "by_block": {},
+    "reasons": [
+      "too_few_development_days",
+      "insufficient_event_or_nonevent_support"
+    ],
+    "limitations": [
+      "Development-only planning; caller must isolate all blind observations.",
+      "Row-weighted centered loss differential, paired moving blocks, fixed inner seed per block.",
+      "Assumes transportable dependence and event frequency; no refitting or regime simulation.",
+      "Marginal power per block and phase, not joint two-phase replication or practical-effect power.",
+      "Non-overlap is not independence. Expected event counts do not replace actual phase gates."
+    ]
+  },
+  "protocol_sha256": "ccc8e4eb294ccdd2d084b9652263d5d782b7ebb5b09749610195d5383ea14fee"
+}

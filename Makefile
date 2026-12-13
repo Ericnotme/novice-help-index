@@ -22,3 +22,10 @@ test-v2:
 v2-status:
 	$(PYTHON) v2_dataset.py --config config/protocol-v2.json --manifest config/data-source-check-2026-12-10.json --out "$(V2_STATUS_OUT)"
 	$(PYTHON) evaluate_incremental.py --panel "$(V2_STATUS_OUT)/panel.csv" --audit "$(V2_STATUS_OUT)/audit.json" --out-dir "$(V2_STATUS_OUT)/evaluation"
+
+.PHONY: test-v3 v3-coverage
+test-v3:
+	OPENBLAS_NUM_THREADS=1 $(PYTHON) -m unittest discover -s tests
+	$(PYTHON) experiments/money_proxy/test_money_proxy.py
+v3-coverage:
+	$(PYTHON) tools/prospective_review.py

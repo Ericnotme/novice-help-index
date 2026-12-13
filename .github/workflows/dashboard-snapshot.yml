@@ -25,20 +25,20 @@ jobs:
           ref: main
 
       - name: Refresh public aggregates
-        run: python website/refresh_snapshot.py website/novice-help-index/snapshot.json
+        run: python website/refresh_snapshot.py website/novice-help-index/snapshot.json --seal-dir data/shadow-v3
 
       - name: Publish snapshot
         shell: bash
         run: |
           set -euo pipefail
           snapshot=website/novice-help-index/snapshot.json
-          git add -- "$snapshot"
+          git add -- "$snapshot" data/shadow-v3/
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh public dashboard snapshot" -- "$snapshot"
+          git commit -m "Refresh dashboard and freeze exploratory content terms"
 
           for attempt in 1 2 3; do
             git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main

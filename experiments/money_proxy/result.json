@@ -1,0 +1,177 @@
+{
+  "scope": "historical exploratory US mechanism proxy only; no CN H2, investment or causal claims",
+  "archive_sha256": "ef2621a7c4f0ad5e52a1daef8b53e34033cd805f944787328ce47b6fd3839cc2",
+  "market_sha256": "1355e8d2419342c976f027c5ab81f68b7f40a981620a66b32d300e025e0c4a06",
+  "panel_sha256": "69fd3da71a09cbacc2210618061c1cda6b642eb518675d50259f09f0b127dd91",
+  "zero_volume_dates": [
+    "2023-05-24"
+  ],
+  "extraction": {
+    "questions": 39222,
+    "missing_or_inconsistent_author": 1244,
+    "investment": 10450,
+    "novice_investment": 496,
+    "other": 27149,
+    "novice_other": 453,
+    "missing_parts": 370,
+    "explicit_promo": 6,
+    "outside_end": 3
+  },
+  "control_names": [
+    "return_1",
+    "return_5",
+    "return_20",
+    "vol_20",
+    "volume_5_over_20",
+    "vix",
+    "vix_change_5",
+    "log_invest_questions",
+    "log_invest_authors",
+    "first_seen_share",
+    "panic_share",
+    "bull_share"
+  ],
+  "min_investment_authors": 10,
+  "median_investment_authors": 48.0,
+  "oos_below_30_authors": 258,
+  "first_training_day": "2011-01-03",
+  "initial_train_n": 1741,
+  "first_oos_day": "2018-01-02",
+  "last_oos_day": "2024-03-28",
+  "n_folds": 75,
+  "n_oos": 1570,
+  "oos_positives": 65,
+  "nonoverlapping_positive_windows": 6,
+  "M0": {
+    "brier": 0.04775371601178376,
+    "log_loss": 0.21125125194206815,
+    "roc_auc": 0.47616662407360083,
+    "average_precision": 0.03941798795770101
+  },
+  "M_plus_novice": {
+    "brier": 0.056700772417743996,
+    "log_loss": 0.2640341778125672,
+    "roc_auc": 0.4549552772808587,
+    "average_precision": 0.03499628502041233
+  },
+  "primary": {
+    "delta_brier": -0.008947056405960234,
+    "ci95_by_block": {
+      "20": [
+        -0.020219016829724216,
+        -0.0009281500885589809
+      ],
+      "63": [
+        -0.026016982787762925,
+        0.00018965875633080692
+      ],
+      "126": [
+        -0.02700401822063077,
+        0.0002753100396479515
+      ]
+    }
+  },
+  "negative_control_other_topics": {
+    "delta_brier": -0.0016916708394427076,
+    "ci95_by_block": {
+      "20": [
+        -0.004207302599605474,
+        -8.747296125288337e-05
+      ],
+      "63": [
+        -0.005061476342304338,
+        -2.909987133848188e-05
+      ],
+      "126": [
+        -0.00496652792475836,
+        -1.597612267955559e-05
+      ]
+    }
+  },
+  "without_semantic_controls": {
+    "delta_brier": -0.006400712384393447,
+    "ci95_by_block": {
+      "20": [
+        -0.015216472839098652,
+        -0.0005224533605677012
+      ],
+      "63": [
+        -0.01817142085744285,
+        -6.117341349758215e-05
+      ],
+      "126": [
+        -0.018752736649901812,
+        5.08883522478092e-05
+      ]
+    }
+  },
+  "yearly": {
+    "2018": {
+      "n": 251,
+      "positives": 14,
+      "delta_brier": 5.904031480528672e-05,
+      "without_year": -0.010660877692474369
+    },
+    "2019": {
+      "n": 252,
+      "positives": 0,
+      "delta_brier": 0.0009805826419331779,
+      "without_year": -0.010845208940155334
+    },
+    "2020": {
+      "n": 253,
+      "positives": 28,
+      "delta_brier": -0.05611549583598037,
+      "without_year": 0.00011415481332229854
+    },
+    "2021": {
+      "n": 252,
+      "positives": 0,
+      "delta_brier": -0.00022989043834392657,
+      "without_year": -0.010613767956672914
+    },
+    "2022": {
+      "n": 251,
+      "positives": 23,
+      "delta_brier": -0.000470376884407831,
+      "without_year": -0.01056013188731706
+    },
+    "2023": {
+      "n": 250,
+      "positives": 0,
+      "delta_brier": 0.00033575246985326267,
+      "without_year": -0.01070516414759158
+    },
+    "2024": {
+      "n": 61,
+      "positives": 0,
+      "delta_brier": -0.0003200849942967408,
+      "without_year": -0.009295794150235565
+    }
+  },
+  "best_contributing_year": "2019",
+  "exclude_2020": 0.00011415481332229854,
+  "best_63_sessions": [
+    "2018-12-17",
+    "2019-03-19"
+  ],
+  "exclude_best_63": -0.009466420014339757,
+  "post_hoc_diagnostics": {
+    "expanding_base_rate": {
+      "brier": 0.040188541721804236,
+      "log_loss": 0.18169480609824767,
+      "roc_auc": 0.262928699207769,
+      "average_precision": 0.03014659877725441
+    },
+    "mean_probability": {
+      "M0": 0.037304601676618324,
+      "M_plus_novice": 0.037263909206067654,
+      "actual": 0.041401273885350316
+    },
+    "delta_brier_with_30_or_more_authors": -0.010701927630569234,
+    "delta_brier_positives": -0.029941331135878553,
+    "delta_brier_negatives": -0.008040326932575056
+  },
+  "exclusions_are_scoring_only": true,
+  "status": "exploratory_only"
+}

@@ -1,0 +1,194 @@
+{
+  "status": "previously_inspected_proxy_split_only",
+  "main_h2_eligible": false,
+  "new_blind_test": false,
+  "confidence_interval": null,
+  "p_value": null,
+  "limits": [
+    "18 test dates, less than one 20-session block; overlapping outcomes",
+    "Mutable aggregate history and retrospective prices, first availability unverified",
+    "Pooled third-party post scores, no author cap or validated operation-help label",
+    "Train 28 dates, 19 positive rows, 27 baseline columns. High estimation risk."
+  ],
+  "input_sha256": {
+    "mom_public_aggregates.csv": "aebbfdf15031a9de2be4e601df7908799d399a6e691a2c82577f1069918339eb",
+    "proxy_prices.csv": "fca94cbdfd318e416243e6eaafb9be12763ac731016bf44eb23d30af2f44d119"
+  },
+  "v2_brier_recheck": {
+    "M0": 0.3605161084072965,
+    "M1": 0.36097538009303887
+  },
+  "risk_event": "20-session minimum adjusted close/next adjusted open-1 <= -0.10",
+  "split": {
+    "train": {
+      "n": 112,
+      "session_dates": 28,
+      "first": "2026-08-04",
+      "last": "2026-09-10",
+      "positives": 19,
+      "positive_dates": 14,
+      "by_sector": {
+        "cpo": 28,
+        "gold": 28,
+        "nasdaq": 28,
+        "semiconductor": 28
+      }
+    },
+    "purge": {
+      "n": 80,
+      "session_dates": 20,
+      "first": "2026-09-11",
+      "last": "2026-10-16",
+      "positives": 42,
+      "positive_dates": 20,
+      "by_sector": {
+        "cpo": 20,
+        "gold": 20,
+        "nasdaq": 20,
+        "semiconductor": 20
+      }
+    },
+    "test": {
+      "n": 72,
+      "session_dates": 18,
+      "first": "2026-10-19",
+      "last": "2026-11-11",
+      "positives": 44,
+      "positive_dates": 18,
+      "by_sector": {
+        "cpo": 18,
+        "gold": 18,
+        "nasdaq": 18,
+        "semiconductor": 18
+      }
+    }
+  },
+  "baseline": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "vol20",
+    "rel_volume",
+    "market_ret20",
+    "market_vol20",
+    "log_valid_posts",
+    "avg_sentiment",
+    "mom_buy_index",
+    "mom_sell_index",
+    "ret1^2",
+    "ret5^2",
+    "ret20^2",
+    "vol20^2",
+    "rel_volume^2",
+    "market_ret20^2",
+    "market_vol20^2",
+    "log_valid_posts^2",
+    "avg_sentiment^2",
+    "mom_buy_index^2",
+    "mom_sell_index^2",
+    "sector=gold",
+    "sector=cpo",
+    "sector=semiconductor",
+    "spam_posts/total_posts",
+    "composite"
+  ],
+  "candidate": "pure_newbie/valid_posts minus training-only Ridge prediction",
+  "logistic_C": 0.1,
+  "ridge_alpha": 1.0,
+  "delta_convention": "strong loss minus added loss",
+  "metrics": {
+    "strong": {
+      "brier": 0.302540261464205,
+      "log_loss": 0.8446163571121279,
+      "mean_probability": 0.4937152167272797
+    },
+    "plus_residual": {
+      "brier": 0.28954815330955935,
+      "log_loss": 0.8078060304181608,
+      "mean_probability": 0.5083452984605068
+    },
+    "plus_ratio": {
+      "brier": 0.30250159259376347,
+      "log_loss": 0.8408229431931604,
+      "mean_probability": 0.48205998436996683
+    },
+    "residual_lag20": {
+      "brier": 0.3033277653929356,
+      "log_loss": 0.8444029678367231,
+      "mean_probability": 0.4874699899561528
+    }
+  },
+  "paired": {
+    "plus_residual": {
+      "n": 72,
+      "delta_brier": 0.012992108154645632,
+      "delta_log_loss": 0.03681032669396711
+    },
+    "plus_ratio": {
+      "n": 72,
+      "delta_brier": 3.866887044151612e-05,
+      "delta_log_loss": 0.003793413918967481
+    },
+    "residual_lag20": {
+      "n": 72,
+      "delta_brier": -0.0007875039287306151,
+      "delta_log_loss": 0.00021338927540481833
+    }
+  },
+  "residual_by_sector": {
+    "nasdaq": {
+      "n": 18,
+      "delta_brier": 0.007822812903876597,
+      "delta_log_loss": 0.01894793001829309
+    },
+    "gold": {
+      "n": 18,
+      "delta_brier": 0.005794050503052484,
+      "delta_log_loss": 0.0346147368308416
+    },
+    "cpo": {
+      "n": 18,
+      "delta_brier": 0.04695949256475096,
+      "delta_log_loss": 0.1166346064348176
+    },
+    "semiconductor": {
+      "n": 18,
+      "delta_brier": -0.008607923353097291,
+      "delta_log_loss": -0.022955966508084402
+    }
+  },
+  "post_hoc_diagnostics_only": {
+    "training_residual_synchronized_circular_shifts": {
+      "nonzero_shifts": 27,
+      "test_residuals_unchanged": true,
+      "at_least_observed_delta_brier": 4,
+      "min": -0.034632971578665295,
+      "median": 0.00047087895052838613,
+      "max": 0.025252485775938194,
+      "interpretation": "Descriptive sensitivity only. Shifts are dependent, not a p-value."
+    },
+    "log_odds_per_training_sd_of_residual": -0.1458600505373491,
+    "test_positives_by_sector": {
+      "nasdaq": 2,
+      "gold": 12,
+      "cpo": 18,
+      "semiconductor": 12
+    },
+    "always_half": {
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453,
+      "mean_probability": 0.5
+    },
+    "constant_training_frequency": {
+      "brier": 0.43254854024943307,
+      "log_loss": 1.156441914467115,
+      "mean_probability": 0.16964285714285718
+    }
+  },
+  "delete_highest_contributor_without_refit": {
+    "excluded": "cpo",
+    "n": 54,
+    "delta_brier": 0.001669646684610504,
+    "delta_log_loss": 0.010202233447016873
+  }
+}

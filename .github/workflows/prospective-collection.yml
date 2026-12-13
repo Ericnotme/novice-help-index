@@ -32,21 +32,16 @@ jobs:
         run: python -m pip install websockets==16.0
       - name: Resolve fixed Beijing window and capture
         env:
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_POOL: ${{ inputs.pool }}
           MANUAL_DATE: ${{ inputs.date }}
         run: |
-          DAY=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat())')
-          if [ -n "$MANUAL_DATE" ]; then DAY="$MANUAL_DATE"; fi
-          POOL="$MANUAL_POOL"
-          if [ -z "$POOL" ]; then
-            case "$EVENT_SCHEDULE" in
-              '10 1 * * *') POOL=early ;;
-              '10 13 * * *') POOL=late ;;
-              *) echo 'Unrecognized schedule'; exit 1 ;;
-            esac
+          if [ -n "$MANUAL_POOL" ]; then
+            DAY=${MANUAL_DATE:-$(TZ=Asia/Shanghai date +%F)}
+            python tools/prospective_window.py --date "$DAY" --pool "$MANUAL_POOL"
+          else
+            python tools/prospective_window.py --reconcile
           fi
-          python tools/prospective_window.py --date "$DAY" --pool "$POOL"
+          python tools/prospective_review.py
       - name: Commit aggregate-only immutable results
         run: |
           git add data/prospective/xhs-status data/prospective/jetstream

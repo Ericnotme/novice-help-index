@@ -244,7 +244,7 @@ async def capture(date,pool,calibration=False,max_seconds=180,max_events=350000,
         except Exception as e:
             error=type(e).__name__  # never expose raw exception bodies
     finish=dt.datetime.now(UTC)
-    if not calibration and finish.astimezone(CN).date().isoformat()!=date:
+    if error is None and not calibration and finish.astimezone(CN).date().isoformat()!=date:
         error="not_same_beijing_date"
     return c.result(date,pool,calibration,time.monotonic()-beginning,bytes_n,error,now,finish)
 

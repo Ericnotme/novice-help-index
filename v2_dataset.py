@@ -208,6 +208,9 @@ def prepare_controls(rows, assets, features, as_of, tz):
             raise ValueError("Control available before published")
         if r.get("ingested_at") and stamp(r["ingested_at"]) > as_of:
             raise ValueError("Control ingestion after research cutoff")
+        if r.get("ingested_at"):
+            # An earlier publication cannot make a late local observation tradable.
+            avail = max(avail, stamp(r["ingested_at"]))
         key = a, f, d, avail
         if key in seen:
             raise ValueError("Duplicate control date/revision availability")

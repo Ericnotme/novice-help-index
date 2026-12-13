@@ -1,0 +1,18 @@
+{
+  "schema": "jetstream_proxy_status_v1",
+  "data_kind": "third_party_prospective_proxy",
+  "run_kind": "prospective_proxy",
+  "main_h2_eligible": false,
+  "date_beijing": "2026-12-10",
+  "pool": "late",
+  "requested_span_minutes": 5,
+  "sampling_protocol": "jetstream_density_subwindow_5m_v1",
+  "scheduled_at": "2026-12-10T21:10:00+08:00",
+  "recorded_at": "2026-12-13T11:45:31.957490+08:00",
+  "capture_attempted": false,
+  "coverage": "not_attempted",
+  "complete_proxy_window": false,
+  "failure_reason": "missed_same_beijing_day_deadline",
+  "event_n": null,
+  "exact_code_han_sample": null
+}

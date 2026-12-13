@@ -1,0 +1,28 @@
+{
+  "mode": "formal",
+  "protocol": "novice-help-v3.0-20261213",
+  "audit": {
+    "status": "source_blocked",
+    "missing_inputs": [
+      "export",
+      "captures",
+      "controls",
+      "prices",
+      "calendar",
+      "label_audit",
+      "manifest"
+    ],
+    "matured_predictions": 0,
+    "primary_delta_brier": null,
+    "reason": "No predictions were generated. Missing source data are not zero values."
+  },
+  "protocol_sha256": "1e5b32df1ef9f7d2e0bc8b900448ea121e3cfb75c85524f8d8c5448cd54cd32a",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "status": "source_blocked",
+  "primary_delta_brier": null,
+  "matured_predictions": 0
+}

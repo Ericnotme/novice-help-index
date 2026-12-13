@@ -15,6 +15,12 @@
 - [微博历史密度](experiments/weibo_density/README.md)的 1,270 个标的时窗全部未达作者门槛。主研究继续等待授权固定窗数据。
 - 安装 requirements-v2.txt 后运行 `make test-v3` 和 `make v3-coverage`。开发期按同样本比较强基准、去偏和交叉拟合，另做负控及功效模拟，不自动接受 H2。
 
+## v3 · 新手求助连续增加，价格却没有创新高
+
+**尚未验证背离能独立预警下跌。** 2026 年 12 月 13 日完成三项检验，覆盖五个预测期限、占比与增速、升温与价格未突破的交互。四主题新手帖代理的 20 日留出期共 84 条到期预测，6 条触发背离。整体概率误差下降 0.000344，触发组误差反而上升 0.004936。84 条里无一突破前高，无法单独识别价格条件的作用。正式五只宽基 ETF 的双窗求助数据仍缺失。
+
+[结果、局限与复算步骤](docs/results-v3.md) · [检验设计](docs/design-v3.md) · [已到期预测](reports/v3-20261213/newbie-risk.csv) · 运行 `make verify-v3` 离线核对误差。
+
 [查看官网观测看板](https://weijia-lab.com/research/novice-help-index/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=novice) · 页面将第三方情绪读数与自建指标分开列示。复核时请先看数据日期与样本范围。
 
 ![四象限研究假设图。横轴从少数跟踪到广泛使用，纵轴为扣除交易成本及计入踏空后的相对宽基收益。左上角的新手求助纯度是待验证的秘密武器候选。](docs/quadrants.png)

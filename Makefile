@@ -46,3 +46,7 @@ v3-proxy:
 	$(PYTHON) run_v3.py --mode titles --inputs "$(V3_DATA)" --out "$(V3_RUN)/titles"
 v3-formal:
 	$(PYTHON) run_v3.py --mode formal --inputs "$(V3_PRIMARY)" --out "$(V3_FORMAL_OUT)"
+
+.PHONY: test-v4
+test-v4:
+	OPENBLAS_NUM_THREADS=1 $(PYTHON) -m unittest tests.test_v4 tests.test_v4_flows tests.test_v4_us_flows -v

@@ -44,3 +44,25 @@ class V3Release(unittest.TestCase):
         self.assertLess(main["attribution"]["trigger"]["delta_brier"], 0)
         self.assertGreater(main["attribution"]["other"]["delta_brier"], 0)
         self.assertIsNone(json.loads((REPORT / "formal.json").read_text())["primary_delta_brier"])
+
+    def test_money_proxy_matches_existing_inputs(self):
+        for name, target in (("novice","result"), ("operations","operations")):
+            s = json.loads((REPORT / f"us-{name}.json").read_text())
+            ref = json.loads((ROOT/"experiments/money_proxy"/f"{target}.json").read_text())
+            for key in ("archive_sha256", "market_sha256", "panel_sha256", "extraction"):
+                self.assertEqual(s[key], ref[key])
+            main = s["horizons"]["20"]
+            self.assertEqual(main["mature_n"], ref["n_oos"])
+            self.assertEqual(main["downside_n"], ref["oos_positives"])
+            self.assertEqual(main["active_n"], 1 if name == "operations" else 28)
+            self.assertLess(s["primary_delta_brier"], 0)
+            for d in s["horizons"].values():
+                c = d["comparisons"]["divergence"]
+                self.assertIsNone(c["p_raw"])
+                self.assertEqual(c["n"], sum(t["n"] for t in d["attribution"].values()))
+                self.assertAlmostEqual(c["delta_brier"],
+                    sum(t["n"]*(t["delta_brier"] or 0.) for t in d["attribution"].values())/c["n"])
+            if name == "operations":
+                yearly = s["horizons"]["250"]
+                self.assertGreater(yearly["active_n"], 0)
+                self.assertEqual(yearly["attribution"]["trigger"]["n"], 0)

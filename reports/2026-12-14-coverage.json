@@ -1,0 +1,62 @@
+{
+  "as_of_beijing": "2026-12-14T10:12:00+08:00",
+  "primary_status": "source_blocked",
+  "prelaunch_primary_status_records": 1,
+  "primary_windows_due": 8,
+  "primary_window_status_records": 8,
+  "primary_missing_receipts": [],
+  "primary_complete_windows": 0,
+  "primary_reasons": {
+    "no_authorized_fixed_window_source": 8
+  },
+  "calibration_windows": 2,
+  "calibrations_without_receipt_time_in_archive": 1,
+  "density_pilot_target_windows": 14,
+  "proxy_5min_due": 8,
+  "proxy_5min_missing_receipts": [],
+  "proxy_5min_expired_unattempted": [
+    "2026-12-10/late",
+    "2026-12-11/early",
+    "2026-12-11/late",
+    "2026-12-12/late"
+  ],
+  "proxy_5min_attempted": 4,
+  "proxy_5min_complete": 4,
+  "proxy_5min_complete_fraction_of_due": 0.5,
+  "proxy_5min_failures": {},
+  "proxy_start_minus_schedule_seconds": {
+    "2026-12-12/early": 51744,
+    "2026-12-13/early": 9254,
+    "2026-12-13/late": 4327,
+    "2026-12-14/early": 3673
+  },
+  "complete_proxy_counts": {
+    "create": 142435,
+    "han_text_creates": 9142
+  },
+  "exact_zero_author_windows_by_asset": {
+    "510050.SH": 4,
+    "510300.SH": 4,
+    "510500.SH": 4,
+    "512100.SH": 4,
+    "159915.SZ": 4
+  },
+  "eligible_windows_by_asset": {
+    "510050.SH": 0,
+    "510300.SH": 0,
+    "510500.SH": 0,
+    "512100.SH": 0,
+    "159915.SZ": 0
+  },
+  "both_windows_eligible_asset_days": {
+    "510050.SH": 0,
+    "510300.SH": 0,
+    "510500.SH": 0,
+    "512100.SH": 0,
+    "159915.SZ": 0
+  },
+  "proxy_status": "density_only_insufficient_for_prediction",
+  "primary_prediction_status": "not_evaluable_without_admissible_source_and_mature_labels",
+  "primary_delta_brier": null,
+  "next_gate": "Authorized fixed windows, independent labels and 19 point-in-time controls; then 252 training sessions, embargo and matured outcomes"
+}

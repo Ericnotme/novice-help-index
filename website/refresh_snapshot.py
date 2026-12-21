@@ -8,6 +8,7 @@ import math
 import os
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -106,8 +107,20 @@ def fetch_snapshot(*, include_latest=False):
     request = urllib.request.Request(
         SOURCE, headers={"Accept": "application/json", "User-Agent": "novice-help-index/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        body = response.read(MAX_BYTES + 1)
+    # Only retry transient gateway failures on the same public GET. Keep
+    # validation, first observation time, publication and sealing outside the loop.
+    for delay in (5, 20, None):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                body = response.read(MAX_BYTES + 1)
+            break
+        except urllib.error.HTTPError as exc:
+            if (delay is None or exc.code not in (502, 503, 504)
+                    or (exc.headers and exc.headers.get("Retry-After") is not None)):
+                raise
+            exc.close()
+            print(f"Dashboard HTTP {exc.code}, retrying in {delay}s", file=sys.stderr)
+            time.sleep(delay)
     if len(body) > MAX_BYTES:
         raise ValueError("source exceeds the 2 MiB response limit")
     payload = json.loads(body)

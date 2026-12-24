@@ -1,0 +1,26 @@
+{
+  "experiment": "cn4-shadow-v3.0",
+  "main_h2_eligible": false,
+  "status": "content_sealed_market_inputs_pending",
+  "observed_at": "2026-12-24T22:10:24.584964Z",
+  "source_at": "2026-12-24T15:33:50.769058Z",
+  "model_sha256": "4c5c3a3530c6cbf0fd936affffce31ce9f3c1ecf3b7bef87676cb4419be1933d",
+  "content_logits_including_intercept": {
+    "nasdaq": {
+      "strong": -1.1229531133619,
+      "plus_residual": -1.1627377142530304
+    },
+    "gold": {
+      "strong": -1.4971596861878018,
+      "plus_residual": -1.928822917112716
+    },
+    "cpo": {
+      "strong": 0.7197739399629235,
+      "plus_residual": 1.0326633577914643
+    },
+    "semiconductor": {
+      "strong": 0.9281991831543988,
+      "plus_residual": 1.0048106334336913
+    }
+  }
+}

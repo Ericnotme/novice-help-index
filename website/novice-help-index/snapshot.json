@@ -1,51 +1,42 @@
 {
-  "date": "2026-12-31",
-  "timestamp": "2026-12-31T15:33:40.560778Z",
-  "fetched_at": "2026-12-31T22:50:14.589464Z",
+  "date": "2027-01-01",
+  "timestamp": "2027-01-01T15:33:49.693540Z",
+  "fetched_at": "2027-01-01T22:52:18.347076Z",
   "sectors": {
     "nasdaq": {
-      "index": 24.7,
+      "index": 21.3,
       "details": {
-        "newbie_posts": 15,
-        "valid_posts": 94,
-        "newbie_ratio": 23.1
+        "newbie_posts": 19,
+        "valid_posts": 99,
+        "newbie_ratio": 21.3
       }
     },
     "gold": {
-      "index": 22.4,
+      "index": 22.7,
       "details": {
-        "newbie_posts": 20,
-        "valid_posts": 116,
-        "newbie_ratio": 23.8
+        "newbie_posts": 19,
+        "valid_posts": 114,
+        "newbie_ratio": 23.0
       }
     },
     "cpo": {
-      "index": 18.6,
+      "index": 21.6,
       "details": {
-        "newbie_posts": 16,
+        "newbie_posts": 15,
         "valid_posts": 94,
-        "newbie_ratio": 20.3
+        "newbie_ratio": 20.0
       }
     },
     "semiconductor": {
-      "index": 29.6,
+      "index": 32.8,
       "details": {
-        "newbie_posts": 11,
-        "valid_posts": 96,
-        "newbie_ratio": 13.0
+        "newbie_posts": 12,
+        "valid_posts": 94,
+        "newbie_ratio": 15.7
       }
     }
   },
   "history": [
-    {
-      "date": "2026-12-18",
-      "scores": {
-        "nasdaq": 22.3,
-        "gold": 25.7,
-        "cpo": 27.1,
-        "semiconductor": 27.0
-      }
-    },
     {
       "date": "2026-12-19",
       "scores": {
@@ -161,6 +152,15 @@
         "gold": 22.4,
         "cpo": 18.6,
         "semiconductor": 29.6
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "scores": {
+        "nasdaq": 21.3,
+        "gold": 22.7,
+        "cpo": 21.6,
+        "semiconductor": 32.8
       }
     }
   ]
